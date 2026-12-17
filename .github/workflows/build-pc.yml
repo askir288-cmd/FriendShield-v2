@@ -1,0 +1,37 @@
+name: Build FriendShield PC (Windows)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "main.py"
+      - "requirements.txt"
+      - ".github/workflows/build-pc.yml"
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build EXE with PyInstaller
+        run: |
+          pyinstaller --noconfirm --onefile --windowed --name FriendShield main.py
+
+      - name: Upload FriendShield.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: FriendShield-PC
+          path: dist/FriendShield.exe
