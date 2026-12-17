@@ -103,8 +103,17 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(Settings.ACTION_APPLICATION_SETTINGS))
         }
 
+        val btnBattery = secondaryButton("Настройки батареи") {
+            appendLog("Открыты настройки батареи")
+            startActivity(Intent(Settings.ACTION_BATTERY_SAVER_SETTINGS))
+        }
+
         val btnCopy = secondaryButton("Скопировать отчёт") {
             copyReport()
+        }
+
+        val btnClearLog = secondaryButton("Очистить журнал") {
+            clearLog()
         }
 
         val tvLogTitle = TextView(this).apply {
@@ -140,7 +149,11 @@ class MainActivity : AppCompatActivity() {
         root.addView(spacer(12))
         root.addView(btnApps)
         root.addView(spacer(12))
+        root.addView(btnBattery)
+        root.addView(spacer(12))
         root.addView(btnCopy)
+        root.addView(spacer(12))
+        root.addView(btnClearLog)
         root.addView(tvLogTitle)
         root.addView(tvLog)
 
@@ -148,7 +161,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(scroll)
 
         refreshStats()
-        appendLog("Старт FriendShield для Android. Каркас готов.")
+        appendLog("Старт FriendShield для Android.")
     }
 
     override fun onResume() {
@@ -239,6 +252,13 @@ class MainActivity : AppCompatActivity() {
         cm.setPrimaryClip(ClipData.newPlainText("FriendShield", text))
         appendLog("Сводка скопирована в буфер обмена.")
         Toast.makeText(this, "Отчёт скопирован", Toast.LENGTH_SHORT).show()
+    }
+
+    private fun clearLog() {
+        logs.clear()
+        tvLog.text = ""
+        appendLog("Журнал очищен.")
+        Toast.makeText(this, "Журнал очищен", Toast.LENGTH_SHORT).show()
     }
 
     private fun dirSize(dir: File): Long {
